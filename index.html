@@ -12,7 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         body { font-family: 'Fredoka', cursive, sans-serif; user-select: none; }
-        .letter-card { transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+        .letter-card { transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; border: 4px solid #F1F5F9; }
         .letter-card:hover { transform: translateY(-4px) scale(1.05); }
         .letter-card:active { transform: scale(0.95); }
         .pop-in { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -131,6 +131,9 @@
         let score = 0;
         let soundEnabled = true;
 
+        // DÜZELTME: Fare Tıklama Sırasını Tutacak Dizi
+        let selectedLetterIds = []; 
+
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
         function playSound(type) {
@@ -166,7 +169,7 @@
             document.getElementById('soundToggleBtn').innerText = soundEnabled ? '🔊' : '🔇';
         }
 
-        // --- YENİ EKLENEN: JSON'dan Veri Çekme Fonksiyonu ---
+        // JSON'dan Veri Çekme Fonksiyonu
         async function loadWordsData() {
             try {
                 const response = await fetch('words.json');
@@ -195,7 +198,7 @@
             categories.forEach(cat => {
                 const option = document.createElement('option');
                 option.value = cat;
-                option.text = cat; // İsterseniz buraya emoji de ekletebiliriz JSON'dan
+                option.text = cat; 
                 select.appendChild(option);
             });
         }
@@ -211,6 +214,7 @@
 
             const colors = [...colorPalette].sort(() => 0.5 - Math.random());
             selectedWords.forEach((word, index) => {
+                // targetWords içinde kelimelere benzersiz bir id verelim (rengiyle aynı)
                 targetWords.push({ id: index, word: word, color: colors[index], found: false });
             });
 
@@ -219,7 +223,9 @@
             targetWords.forEach(wObj => {
                 for (let char of wObj.word) {
                     gridLetters.push({
-                        id: letterId++, wordId: wObj.id, char: char,
+                        id: letterId++, 
+                        colorId: wObj.id, // Hangi kelimeye (renge) ait olduğu ID'si
+                        char: char,
                         color: wObj.color, cleared: false, selected: false
                     });
                 }
@@ -228,6 +234,10 @@
             gridLetters.sort(() => 0.5 - Math.random());
 
             document.getElementById('wordInput').value = '';
+            
+            // DÜZELTME: Seçim Sırasını Sıfırla
+            selectedLetterIds = []; 
+            
             renderGrid();
             renderTargetList();
             updateScoreUI();
@@ -246,9 +256,17 @@
                 if (item.cleared) {
                     card.className = "w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-transparent";
                 } else {
-                    card.className = `letter-card w-10 h-10 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center font-black text-lg sm:text-2xl cursor-pointer shadow-md select-none ${item.selected ? 'ring-4 ring-slate-800 scale-105' : ''}`;
+                    card.className = `letter-card w-10 h-10 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center font-black text-lg sm:text-2xl cursor-pointer shadow-md select-none ${item.selected ? 'scale-105' : ''}`;
                     card.style.backgroundColor = item.color.bg;
                     card.style.color = item.color.text;
+                    
+                    // DÜZELTME: Seçilince Tıklanan Renkle (Siyah) Vurgula
+                    if (item.selected) {
+                        card.style.border = "4px solid #1e293b"; // Siyahımsı vurgu
+                    } else {
+                        card.style.border = "4px solid #F1F5F9"; // Varsayılan renk
+                    }
+                    
                     card.innerText = item.char;
                     card.onclick = () => onLetterClick(item);
                 }
@@ -273,35 +291,114 @@
             document.getElementById('totalCount').innerText = targetWords.length;
         }
 
+        // DÜZELTME: Fare Tıklama Sırasını Tutacak Fonksiyon
         function onLetterClick(item) {
             playSound('click');
             item.selected = !item.selected;
+            
+            if (item.selected) {
+                // Seçildiyse sıraya ekle
+                selectedLetterIds.push(item.id);
+            } else {
+                // Seçim kaldırıldıysa sıradan çıkar
+                selectedLetterIds = selectedLetterIds.filter(id => id !== item.id);
+            }
+            
             const input = document.getElementById('wordInput');
-            input.value = gridLetters.filter(l => l.selected && !l.cleared).map(l => l.char).join('');
+            
+            // DÜZELTME: Tıklama Sırasına Göre Kelimeyi Giriş Kutusunda Göster
+            input.value = selectedLetterIds.map(id => gridLetters.find(l => l.id === id).char).join('');
+            
             renderGrid();
         }
 
         function clearSelection() {
             gridLetters.forEach(l => l.selected = false);
             document.getElementById('wordInput').value = '';
+            
+            // DÜZELTME: Seçim Sırasını Sıfırla
+            selectedLetterIds = []; 
+            
             renderGrid();
         }
 
+        // DÜZELTME: Gelişmiş Klavye Eşleştirme Mantığı (Renk ve Kelime Odaklı)
         function handleKeyPress(e) {
             if (e.key === 'Enter') {
                 checkCurrentWord();
-            } else {
-                const typed = e.target.value.toUpperCase();
-                gridLetters.forEach(l => l.selected = false);
-                let tempTyped = typed.split('');
-                gridLetters.forEach(l => {
-                    if (!l.cleared) {
-                        const idx = tempTyped.indexOf(l.char);
-                        if (idx !== -1) { l.selected = true; tempTyped.splice(idx, 1); }
-                    }
-                });
-                renderGrid();
+                return;
             }
+            const input = document.getElementById('wordInput');
+            const typed = input.value.toUpperCase();
+            
+            // Gelişmiş Klavye Eşleştirme Algoritmamız:
+            
+            // Temel Temizlik: ID seçim sırasını ve işaretlemeleri temizle
+            selectedLetterIds = []; // Fare tıklama sırasını tutan dizi
+            gridLetters.forEach(l => l.selected = false); 
+            
+            // Yazılan harflerin dizisi
+            let tempTypedLetters = typed.split('');
+
+            // Adım 1: Halihazırda bir renk tutarlılığı varsa, o rengi belirle.
+            // (Çocuklar klavyeden yazarken henüz tutarlı bir renk seçilmediyse, hakim renk yoktur.)
+            let dominatingColorId = -1;
+            let selectedSoFar = gridLetters.filter(l => l.selected && !l.cleared);
+            if (selectedSoFar.length > 0) {
+                let colorsMap = {};
+                selectedSoFar.forEach(l => colorsMap[l.colorId] = (colorsMap[l.colorId] || 0) + 1);
+                let maxCount = 0;
+                for (let cid in colorsMap) {
+                    if (colorsMap[cid] > maxCount) {
+                        maxCount = colorsMap[cid];
+                        dominatingColorId = parseInt(cid);
+                    }
+                }
+            }
+
+            // Adım 2: Harfleri döngüye sok ve işaretle
+            tempTypedLetters.forEach(typedChar => {
+                let bestMatch = null;
+                
+                // Hakim renk yoksa veya bulunamadıysa, o harfin o kelimenin *sıradaki* harfi olduğu herhangi bir kelime ara
+                if (dominatingColorId !== -1) {
+                    bestMatch = gridLetters.find(l => !l.cleared && !l.selected && l.char === typedChar && l.colorId === dominatingColorId);
+                }
+                
+                // Hakim renk yoksa veya bulunamadıysa, o harfin o kelimenin *sıradaki* harfi olduğu herhangi bir kelime ara
+                if (!bestMatch) {
+                    let potentialWords = targetWords.filter(w => !w.found);
+                    let bestPWord = potentialWords.find(wWordObj => {
+                        // ID listesinden bu kelimeye ait kaç harf seçilmiş?
+                        let selectedCountInWord = selectedLetterIds.filter(id => gridLetters.find(l => l.id === id).colorId === wWordObj.colorId).length;
+                        // O kelimenin o sıradaki harfi bu typedChar mı?
+                        return wWordObj.word[selectedCountInWord] === typedChar;
+                    });
+                    
+                    if (bestPWord) {
+                        bestMatch = gridLetters.find(l => !l.cleared && !l.selected && l.char === typedChar && l.colorId === bestPWord.colorId);
+                    }
+                }
+                
+                // Son çare: Herhangi bir kelimedeki o harfi ara (çocuk yanlış kelimeye ait harf yazdıysa renk tutarsızlığına yol açar)
+                if (!bestMatch) {
+                    bestMatch = gridLetters.find(l => !l.cleared && !l.selected && l.char === typedChar);
+                }
+
+                // Bulunduysa işaretle ve ID listesine ekle
+                if (bestMatch) {
+                    bestMatch.selected = true;
+                    selectedLetterIds.push(bestMatch.id);
+                    // Hakim rengi güncelle (ilk harften sonra)
+                    if (dominatingColorId === -1) dominatingColorId = bestMatch.colorId;
+                }
+            });
+
+            // Tıklama sırasına göre giriş kutusunu güncelle (Fare tıklama sırasına uyum için)
+            // Bu, klavyeden harf silindiğinde işaretlemelerin de silinmesini sağlar.
+            input.value = selectedLetterIds.map(id => gridLetters.find(l => l.id === id).char).join('');
+            
+            renderGrid();
         }
 
         function checkCurrentWord() {
@@ -309,22 +406,38 @@
             const typedWord = input.value.trim().toUpperCase('tr-TR');
             if (!typedWord) return;
 
+            // Yazılan kelime hedef kelimeler arasında var mı?
             const matchedWordObj = targetWords.find(w => w.word === typedWord && !w.found);
 
             if (matchedWordObj) {
+                // Doğru Kelime!
                 playSound('success');
                 matchedWordObj.found = true;
                 score += typedWord.length * 10;
+                
+                // Izgaradan o kelimenin renkli harflerini sil
                 gridLetters.forEach(l => {
-                    if (l.wordId === matchedWordObj.id) { l.cleared = true; l.selected = false; }
+                    if (l.colorId === matchedWordObj.id) { // Kelimeye ait ID ile karşılaştır
+                        l.cleared = true;
+                        l.selected = false;
+                    }
                 });
+                
                 input.value = '';
+                
+                // DÜZELTME: Seçim Sırasını Sıfırla
+                selectedLetterIds = []; 
+                
                 renderGrid();
                 renderTargetList();
                 updateScoreUI();
 
-                if (targetWords.every(w => w.found)) setTimeout(showVictory, 400);
+                // Hepsi bulundu mu kontrol et
+                if (targetWords.every(w => w.found)) {
+                    setTimeout(showVictory, 400);
+                }
             } else {
+                // Yanlış Kelime!
                 playSound('error');
                 const box = document.getElementById('inputBoxContainer');
                 box.classList.add('shake');
@@ -336,11 +449,24 @@
             const unfound = targetWords.find(w => !w.found);
             if (!unfound) return;
             playSound('click');
-            const firstLetterObj = gridLetters.find(l => l.wordId === unfound.id && !l.cleared);
+            // İpucu verilen kelimenin *sıradaki* harfini şeffaflaştırıp parlat
+            
+            // ID listesinden bu kelimeye ait kaç harf seçilmiş?
+            let selectedCountInWord = selectedLetterIds.filter(id => gridLetters.find(l => l.id === id).colorId === unfound.id).length;
+            
+            // O kelimenin o sıradaki harfini bul
+            const hintChar = unfound.word[selectedCountInWord];
+            
+            const firstLetterObj = gridLetters.find(l => l.colorId === unfound.id && !l.cleared && !l.selected && l.char === hintChar);
+            
             if (firstLetterObj) {
+                // Geçici olarak seçilmiş gibi gösterip parlat
                 firstLetterObj.selected = true;
                 renderGrid();
-                setTimeout(() => { firstLetterObj.selected = false; renderGrid(); }, 1000);
+                setTimeout(() => { 
+                    firstLetterObj.selected = false; 
+                    renderGrid(); 
+                }, 1000);
             }
         }
 
