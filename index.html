@@ -6,42 +6,30 @@
     <title>Renkli Kelimeler - Eğitici Bulmaca Oyunu</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (Fredoka & Nunito) -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
     <!-- Canvas Confetti CDN -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
-        body {
-            font-family: 'Fredoka', cursive, sans-serif;
-            user-select: none;
-        }
-        .letter-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-        }
-        .letter-card:hover {
-            transform: translateY(-4px) scale(1.05);
-        }
-        .letter-card:active {
-            transform: scale(0.95);
-        }
-        .pop-in {
-            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        @keyframes popIn {
-            0% { transform: scale(0); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .shake {
-            animation: shake 0.4s ease-in-out;
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
+        body { font-family: 'Fredoka', cursive, sans-serif; user-select: none; }
+        .letter-card { transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+        .letter-card:hover { transform: translateY(-4px) scale(1.05); }
+        .letter-card:active { transform: scale(0.95); }
+        .pop-in { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+        /* Yükleme Ekranı Stili */
+        #loadingScreen { transition: opacity 0.3s ease; }
     </style>
 </head>
 <body class="bg-slate-100 min-h-screen flex flex-col items-center p-3 sm:p-6 text-slate-800">
+
+    <!-- Yükleme Ekranı (JSON Yüklenirken Görünür) -->
+    <div id="loadingScreen" class="fixed inset-0 bg-slate-100 z-50 flex flex-col items-center justify-center">
+        <div class="text-4xl animate-bounce mb-4">📚</div>
+        <h2 class="text-xl font-bold text-indigo-600 animate-pulse">Kelimeler Yükleniyor...</h2>
+    </div>
 
     <!-- Üst Başlık & Skor Alanı -->
     <header class="w-full max-w-2xl bg-white/90 backdrop-blur-md rounded-3xl p-4 shadow-lg mb-4 border-2 border-indigo-100 flex flex-wrap items-center justify-between gap-3">
@@ -58,9 +46,7 @@
                 <span class="text-xs text-indigo-500 font-bold block">PUAN</span>
                 <span id="score" class="text-xl font-black text-indigo-600">0</span>
             </div>
-            <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-2xl text-xl transition">
-                🔊
-            </button>
+            <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-2xl text-xl transition">🔊</button>
         </div>
     </header>
 
@@ -72,10 +58,7 @@
             <div class="flex items-center space-x-2">
                 <span class="text-sm font-bold text-slate-500">Kategori:</span>
                 <select id="categorySelect" onchange="initGame()" class="bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-bold text-sm sm:text-base rounded-2xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-400">
-                    <option value="Hayvanlar">🦁 Hayvanlar</option>
-                    <option value="Sebzeler">🥦 Sebzeler & Meyveler</option>
-                    <option value="Şehirler">🏙️ Şehirler</option>
-                    <option value="Eşyalar">🎒 Okul / Eşyalar</option>
+                    <!-- Kategoriler JSON'dan dinamik yüklenecek -->
                 </select>
             </div>
 
@@ -90,9 +73,7 @@
         </div>
 
         <!-- Kelime Izgarası (Grid) -->
-        <div id="gridContainer" class="grid grid-cols-5 gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 w-full justify-items-center">
-            <!-- JS ile dinamik doldurulacak -->
-        </div>
+        <div id="gridContainer" class="grid grid-cols-5 gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 w-full justify-items-center"></div>
 
         <!-- Yazma / Seçilen Kelime Alanı -->
         <div class="w-full flex flex-col items-center gap-3">
@@ -100,9 +81,7 @@
                 <input type="text" id="wordInput" autocomplete="off" placeholder="Kelimenizi yazın veya harflere tıklayın..." 
                     class="w-full bg-transparent text-center text-lg sm:text-2xl font-black text-slate-700 focus:outline-none uppercase tracking-widest px-2"
                     onkeyup="handleKeyPress(event)">
-                <button onclick="clearSelection()" class="p-2 text-slate-400 hover:text-rose-500 text-lg transition" title="Temizle">
-                    ✖
-                </button>
+                <button onclick="clearSelection()" class="p-2 text-slate-400 hover:text-rose-500 text-lg transition" title="Temizle">✖</button>
             </div>
 
             <button onclick="checkCurrentWord()" class="w-full sm:w-2/3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-lg sm:text-xl py-3 rounded-2xl shadow-lg shadow-emerald-200 transition tracking-wider flex items-center justify-center gap-2">
@@ -113,9 +92,7 @@
         <!-- Bulunan Kelimeler Listesi -->
         <div class="w-full border-t border-slate-100 pt-4">
             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 text-center">Bulunacak Kelimeler (<span id="foundCount">0</span>/<span id="totalCount">0</span>)</h3>
-            <div id="targetWordsList" class="flex flex-wrap justify-center gap-2">
-                <!-- JS ile eklenecek -->
-            </div>
+            <div id="targetWordsList" class="flex flex-wrap justify-center gap-2"></div>
         </div>
 
     </main>
@@ -137,15 +114,9 @@
 
     <!-- JavaScript Oyun Mantığı -->
     <script>
-        // Kategori Kelime Havuzu (4, 5 ve 6 harfli Türkçe Kelimeler)
-        const wordPool = {
-            Hayvanlar: ["KEDİ", "KİRPİ", "ASLAN", "KAPLAN", "TAVŞAN", "KÖPEK", "MAYMUN", "TİLKİ", "PANDA", "YILAN"],
-            Sebzeler: ["ELMA", "ARMUT", "KAYISI", "HAVUÇ", "PATATES", "LİMON", "KİRAZ", "BİBER", "SOĞAN", "PIRASA"],
-            Şehirler: ["BURSA", "İZMİR", "KONYA", "ANKARA", "SİVAS", "ADANA", "MUĞLA", "HATAY", "AYDIN", "RİZE"],
-            Eşyalar: ["KALEM", "SİLGİ", "DEFTER", "ÇANTA", "CETVEL", "MASA", "SIRA", "HARİTA", "KİTAP", "MAKAS"]
-        };
-
-        // Zengin Pastel Renk Paleti (Arka Plan ve Metin Rengi İkilileri)
+        // Global Değişkenler
+        let wordPool = {}; // JSON'dan dolacak
+        
         const colorPalette = [
             { bg: '#FF6B6B', text: '#FFFFFF', name: 'Kırmızı' },
             { bg: '#4ECDC4', text: '#FFFFFF', name: 'Turkuaz' },
@@ -160,42 +131,33 @@
         let score = 0;
         let soundEnabled = true;
 
-        // Web Audio API Ses Sentezleyicisi
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
         function playSound(type) {
             if (!soundEnabled) return;
             if (audioCtx.state === 'suspended') audioCtx.resume();
-
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            osc.connect(gain); gain.connect(audioCtx.destination);
 
             if (type === 'click') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime);
                 gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.1);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.1);
             } else if (type === 'success') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
-                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
-                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
                 gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.4);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.4);
             } else if (type === 'error') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, audioCtx.currentTime);
                 osc.frequency.setValueAtTime(120, audioCtx.currentTime + 0.15);
                 gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
             }
         }
 
@@ -204,61 +166,80 @@
             document.getElementById('soundToggleBtn').innerText = soundEnabled ? '🔊' : '🔇';
         }
 
+        // --- YENİ EKLENEN: JSON'dan Veri Çekme Fonksiyonu ---
+        async function loadWordsData() {
+            try {
+                const response = await fetch('words.json');
+                if (!response.ok) throw new Error("Ağ hatası");
+                wordPool = await response.json();
+                
+                populateCategories();
+                
+                // Yükleme ekranını gizle
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => document.getElementById('loadingScreen').style.display = 'none', 300);
+                
+                initGame();
+            } catch (error) {
+                console.error("Kelimeler yüklenirken hata oluştu:", error);
+                document.getElementById('loadingScreen').innerHTML = `<h2 class="text-xl font-bold text-red-600">Veri yüklenemedi! <br>Lütfen words.json dosyasını kontrol edin.</h2>`;
+            }
+        }
+
+        // Kategori Seçim Kutusunu JSON'a göre dinamik doldur
+        function populateCategories() {
+            const select = document.getElementById('categorySelect');
+            select.innerHTML = '';
+            const categories = Object.keys(wordPool);
+            
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.text = cat; // İsterseniz buraya emoji de ekletebiliriz JSON'dan
+                select.appendChild(option);
+            });
+        }
+
         // Oyunu Başlat
         function initGame() {
             const category = document.getElementById('categorySelect').value;
             const pool = [...wordPool[category]];
             
-            // Rastgele 4 kelime seç
             targetWords = [];
             const shuffledPool = pool.sort(() => 0.5 - Math.random());
             const selectedWords = shuffledPool.slice(0, 4);
 
-            // Kelimelere benzersiz renkler atayalım
             const colors = [...colorPalette].sort(() => 0.5 - Math.random());
             selectedWords.forEach((word, index) => {
-                targetWords.push({
-                    id: index,
-                    word: word,
-                    color: colors[index],
-                    found: false
-                });
+                targetWords.push({ id: index, word: word, color: colors[index], found: false });
             });
 
-            // Harfleri topla ve karıştır
             gridLetters = [];
             let letterId = 0;
             targetWords.forEach(wObj => {
                 for (let char of wObj.word) {
                     gridLetters.push({
-                        id: letterId++,
-                        wordId: wObj.id,
-                        char: char,
-                        color: wObj.color,
-                        cleared: false,
-                        selected: false
+                        id: letterId++, wordId: wObj.id, char: char,
+                        color: wObj.color, cleared: false, selected: false
                     });
                 }
             });
 
             gridLetters.sort(() => 0.5 - Math.random());
 
-            // UI Güncelle
             document.getElementById('wordInput').value = '';
             renderGrid();
             renderTargetList();
             updateScoreUI();
         }
 
-        // Izgarayı Ekran Tasarımına Göre Oluştur
         function renderGrid() {
             const container = document.getElementById('gridContainer');
             container.innerHTML = '';
-
-            // Dinamik Kolon Sayısı (Toplam harfe göre 5x5 veya 6x6)
             const total = gridLetters.filter(l => !l.cleared).length;
-            if (total > 20) container.className = "grid grid-cols-6 gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 w-full justify-items-center";
-            else container.className = "grid grid-cols-5 gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 w-full justify-items-center";
+            container.className = total > 20 
+                ? "grid grid-cols-6 gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 w-full justify-items-center"
+                : "grid grid-cols-5 gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 w-full justify-items-center";
 
             gridLetters.forEach((item) => {
                 const card = document.createElement('div');
@@ -275,11 +256,9 @@
             });
         }
 
-        // Hedef Kelime Listesini Göster
         function renderTargetList() {
             const list = document.getElementById('targetWordsList');
             list.innerHTML = '';
-
             let foundCount = 0;
             targetWords.forEach(w => {
                 if (w.found) foundCount++;
@@ -290,23 +269,15 @@
                 badge.innerHTML = `<span>${w.found ? '✓' : '●'}</span> ${w.found ? w.word : '• '.repeat(w.word.length)}`;
                 list.appendChild(badge);
             });
-
             document.getElementById('foundCount').innerText = foundCount;
             document.getElementById('totalCount').innerText = targetWords.length;
         }
 
-        // Harfe Tıklandığında Metin Kutusuna Ekle
         function onLetterClick(item) {
             playSound('click');
-            const input = document.getElementById('wordInput');
-            
-            // Eğer harf zaten seçildiyse seçimi kaldır, seçilmediyse ekle
             item.selected = !item.selected;
-            
-            // Seçilen harflerden kelime oluştur
-            const selectedChars = gridLetters.filter(l => l.selected && !l.cleared).map(l => l.char).join('');
-            input.value = selectedChars;
-
+            const input = document.getElementById('wordInput');
+            input.value = gridLetters.filter(l => l.selected && !l.cleared).map(l => l.char).join('');
             renderGrid();
         }
 
@@ -320,60 +291,40 @@
             if (e.key === 'Enter') {
                 checkCurrentWord();
             } else {
-                // Manuel klavye girişinde eşleşen harfleri işaretleme mantığı
                 const typed = e.target.value.toUpperCase();
                 gridLetters.forEach(l => l.selected = false);
-                
-                // Basit klavye senkronizasyonu
                 let tempTyped = typed.split('');
                 gridLetters.forEach(l => {
                     if (!l.cleared) {
                         const idx = tempTyped.indexOf(l.char);
-                        if (idx !== -1) {
-                            l.selected = true;
-                            tempTyped.splice(idx, 1);
-                        }
+                        if (idx !== -1) { l.selected = true; tempTyped.splice(idx, 1); }
                     }
                 });
                 renderGrid();
             }
         }
 
-        // Kelime Doğrulama Fonksiyonu
         function checkCurrentWord() {
             const input = document.getElementById('wordInput');
             const typedWord = input.value.trim().toUpperCase('tr-TR');
-
             if (!typedWord) return;
 
-            // Yazılan kelime hedef kelimeler arasında var mı?
             const matchedWordObj = targetWords.find(w => w.word === typedWord && !w.found);
 
             if (matchedWordObj) {
-                // Doğru Kelime!
                 playSound('success');
                 matchedWordObj.found = true;
                 score += typedWord.length * 10;
-
-                // Izgaradan o kelimenin renkli harflerini sil
                 gridLetters.forEach(l => {
-                    if (l.wordId === matchedWordObj.id) {
-                        l.cleared = true;
-                        l.selected = false;
-                    }
+                    if (l.wordId === matchedWordObj.id) { l.cleared = true; l.selected = false; }
                 });
-
                 input.value = '';
                 renderGrid();
                 renderTargetList();
                 updateScoreUI();
 
-                // Hepsi bulundu mu kontrol et
-                if (targetWords.every(w => w.found)) {
-                    setTimeout(showVictory, 400);
-                }
+                if (targetWords.every(w => w.found)) setTimeout(showVictory, 400);
             } else {
-                // Yanlış Kelime!
                 playSound('error');
                 const box = document.getElementById('inputBoxContainer');
                 box.classList.add('shake');
@@ -381,21 +332,15 @@
             }
         }
 
-        // İpucu Kullanımı
         function useHint() {
             const unfound = targetWords.find(w => !w.found);
             if (!unfound) return;
-
             playSound('click');
-            // İpucu verilen kelimenin ilk harfini şeffaflaştırıp parlat
             const firstLetterObj = gridLetters.find(l => l.wordId === unfound.id && !l.cleared);
             if (firstLetterObj) {
                 firstLetterObj.selected = true;
                 renderGrid();
-                setTimeout(() => {
-                    firstLetterObj.selected = false;
-                    renderGrid();
-                }, 1000);
+                setTimeout(() => { firstLetterObj.selected = false; renderGrid(); }, 1000);
             }
         }
 
@@ -403,14 +348,8 @@
             document.getElementById('score').innerText = score;
         }
 
-        // Zafer Ekranı ve Konfeti
         function showVictory() {
-            confetti({
-                particleCount: 100,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
-
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
             document.getElementById('finalScore').innerText = score;
             document.getElementById('victoryModal').classList.remove('hidden');
         }
@@ -420,9 +359,9 @@
             initGame();
         }
 
-        // Sayfa Yüklendiğinde Başlat
+        // Sayfa yüklendiğinde JSON verisini çek ve oyunu başlat
         window.onload = () => {
-            initGame();
+            loadWordsData();
         };
     </script>
 </body>
