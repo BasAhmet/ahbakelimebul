@@ -1,18 +1,49 @@
 {
     "Hayvanlar": [
-        "KEDİ", "KİRPİ", "ASLAN", "KAPLAN", "TAVŞAN", 
-        "KÖPEK", "MAYMUN", "TİLKİ", "PANDA", "YILAN"
+        "AHTAPOT", "AKBABA", "AKREP", "ANTİLOP", "ARI", "ASLAN", "AT", "ATMACA", "AYI",
+        "BALIKÇIL", "BALIK", "BALİNA", "BAYKUŞ", "BÖCEK", "BUKALEMUN", "BÜLBÜL",
+        "CEYLAN", "CİVCİV", "ÇAKAL", "ÇEKİRGE", "ÇİTA", "ÇULLUK",
+        "DEVE", "DEVEKUŞU", "DOĞAN", "ENGEREK", "EŞEK", "FARE", "FİL", "FLAMİNGO", "FOK",
+        "GERGEDAN", "GEYİK", "GORİL", "GÜVERCİN", "HAMSİ", "HİNDİ", "HOROZ",
+        "ISTAKOZ", "İGUANA", "İNEK", "JAGUAR",
+        "KANGURU", "KAPLAN", "KARTAL", "KEÇİ", "KEDİ", "KEFAL", "KENE", "KİRPİ", "KOBRA", "KOYUN", "KÖPEK", "KUĞU", "KUNDUZ", "KURT", "KUZU", "KUZGUN",
+        "LAMA", "LEOPAR", "LEYLEK", "LÜFER", "MARTI", "MAYMUN", "MİDİLLİ",
+        "OĞLAK", "ORANGUTAN", "ORKA", "ORKİNOS", "ÖKÜZ", "ÖRDEK", "ÖRÜMCEK",
+        "PANDA", "PANTER", "PAPAĞAN", "PELİKAN", "PENGUEN", "PUMA", "RAKUN",
+        "SAKSAĞAN", "SALYANGOZ", "SAMUR", "SANSAR", "SAZAN", "SERÇE", "SIRTLAN", "SİNEK", "SİNCAP", "SIPA", "ŞAHİN", "ŞEMPANZE",
+        "TAPİR", "TAVUK", "TAVUS", "TAVŞAN", "TİLKİ", "TİMSAH", "TIRTIL", "TURNA",
+        "USKUMRU", "VAŞAK", "VATOZ", "YARASA", "YILAN", "YUNUS", "ZEBRA", "ZÜRAFA"
     ],
-    "Sebzeler": [
-        "ELMA", "ARMUT", "KAYISI", "HAVUÇ", "PATATES", 
-        "LİMON", "KİRAZ", "BİBER", "SOĞAN", "PIRASA"
+    "Sebzeler":[
+        "AHUDUDU", "ANANAS", "ARMUT", "AVOKADO", "AYVA", "BAMYA", "BİBER", "BÖRÜLCE", "BROKOLİ", 
+        "CEVİZ", "ÇAĞLA", "ÇİLEK", "DEREOTU", "DOMATES", "DUT", "ELMA", "ENGİNAR", "ERİK", 
+        "FASULYE", "FESLEĞEN", "FINDIK", "FISTIK", "GEYFURT", "HAVUÇ", "HIYAR", "HURMA",
+        "ISPANAK", "İĞDE", "İNCİR", "KABAK", "KARNABAHAR", "KARPUZ", "KAVUN", "KAYISI", "KEREVİZ", "KİRAZ", "KİVİ", "KUŞBURNU",
+        "LAHANA", "LİMON", "MANDALİNA", "MANGO", "MARUL", "MAYDANOZ", "MUZ", "NANE", "NAR", "NEKTARİN", "NOHUT",
+        "PAPAYA", "PATATES", "PATLICAN", "PAZI", "PIRASA", "PORTAKAL", "REZENE", "ROKA",
+        "SARIMSAK", "SEMİZOTU", "SOĞAN", "ŞALGAM", "ŞEFTALİ", "TARÇIN", "TERE", "TURP",
+        "ÜZÜM", "ÜZÜMÜ", "VANİLYA", "VİŞNE", "YENİDÜNYA", "ZENCEFİL", "ZERDALİ", "ZERDEÇAL", "ZEYTİN"
     ],
     "Şehirler": [
-        "BURSA", "İZMİR", "KONYA", "ANKARA", "SİVAS", 
-        "ADANA", "MUĞLA", "HATAY", "AYDIN", "RİZE"
+        "ADANA", "ADIYAMAN", "AFYONKARAHİSAR", "AĞRI", "AMASYA", "ANKARA", "ANTALYA", "ARTVİN", "AYDIN", 
+        "BALIKESİR", "BİLECİK", "BİNGÖL", "BİTLİS", "BOLU", "BURDUR", "BURSA", "ÇANAKKALE", "ÇANKIRI", "ÇORUM", 
+        "DENİZLİ", "DİYARBAKIR", "EDİRNE", "ELAZIĞ", "ERZİNCAN", "ERZURUM", "ESKİŞEHİR", "GAZİANTEP", "GİRESUN",
+        "GÜMÜŞHANE", "HAKKARİ", "HATAY", "ISPARTA", "MERSİN", "İSTANBUL", "İZMİR", "KARS", "KASTAMONU", "KAYSERİ", 
+        "KIRKLARELİ", "KIRŞEHİR", "KOCAELİ", "KONYA", "KÜTAHYA", "MALATYA", "MANİSA", "KAHRAMANMARAŞ", "MARDİN", "MUĞLA",
+        "MUŞ", "NEVŞEHİR", "NİĞDE", "ORDU", "RİZE", "SAKARYA", "SAMSUN", "SİİRT", "SİNOP", "SİVAS", "TEKİRDAĞ", "TOKAT", "TRABZON",
+        "TUNCELİ", "ŞANLIURFA", "UŞAK", "VAN", "YOZGAT", "ZONGULDAK", "AKSARAY", "BAYBURT", "KARAMAN", "KIRIKKALE", "BATMAN", "ŞIRNAK",
+        "BARTIN", "ARDAHAN", "IĞDIR", "YALOVA", "KARABÜK", "KİLİS", "OSMANİYE", "DÜZCE"
     ],
-    "Eşyalar": [
-        "KALEM", "SİLGİ", "DEFTER", "ÇANTA", "CETVEL", 
-        "MASA", "SIRA", "HARİTA", "KİTAP", "MAKAS"
+    "Eşyalar":[
+          "AJANDA", "AMPUL", "ANAHTAR", "ANAHTARLIK", "ANFİ", "ANTEN", "ARABA", "ARMA", "ASKI", "ASPİRATÖR", "ASTAR", "ATAŞ", "ATLAS", "AVİZE", "AYAKKABI", "AYNA",
+          "BAĞCIK", "BAKRAÇ", "BALON", "BALTA", "BANDO", "BANK", "BARDAK", "BAROMETRE", "BASKÜL", "BASTON", "BATARYA", "BATTANİYE", "BAVUL", "BİBERLİK", "BİLET",
+          "BİLGİSAYAR", "BİLYE", "BİSİKLET", "BLENDIR", "BLOKNOT", "BOBİN", "BOMBA", "BORU", "BOYA", "BRANDA", "BROŞ", "BUZDOLABI", "BUZLUK", "BÜST",
+          "CAM", "CAMEKAN", "CETVEL", "CEZVE", "CIMBIZ", "CİLA", "CİVATA", "CONTA", "CÜZDAN",
+          "ÇADIR", "ÇAKMAK", "ÇAMURLUK", "ÇAN", "ÇANTA", "ÇAPA", "ÇARŞAF", "ÇATAL", "ÇAYDANLIK", "ÇEKİÇ", "ÇEKMECE", "ÇEMBER", "ÇENGEL", "ÇERÇEVE", "ÇIKRIK", "ÇINGIRAK", "ÇİVİ", "ÇİZME", "ÇORAP", "ÇUVAL",
+          "DANTEL", "DAVUL", "DEFTER", "DEĞİRMEN", "DEKODER", "DEMİR", "DERGİ", "DESTE", "DİNAMO", "DİREKSİYON", "DİSK", "DİVAN", "DOLAP", "DOMİNO", "DÖŞEK", "DUY", "DÜDÜK", "DÜĞME", "DÜRBÜN", "DÜZENLEYİCİ",
+          "EĞE", "EGZOZ", "EKRAN", "ELBİSE", "ELDİVEN", "ELEK", "EMZİK", "ENJEKTÖR", "ETİKET",
+          "FAN", "FANUS", "FAR", "FAYANS", "FENER", "FERMUAR", "FES", "FIRÇA", "FIRIN", "FİKSTÜR", "FİLTRE", "FİNCAN", "FİŞ", "FİŞEK", "FLÜT", "FOLYO", "FORMA", "FRİTÖZ", "FULAR",
+          "GALOŞ", "GARDROP", "GAZETE", "GELİNLİK", "GEM", "GEMİ", "GİTAR", "GİYOTİN", "GÖMLEK", "GÖZLÜK", "GRAMOFON",
+          "HALAT", "KABLO", "KANCA", "KAYIŞ", "KİLİT", "KUMAŞ", "LAMBA", "MAKAS", "SAAT", "SAKSI", "SÜPÜRGE", "SÜZGEÇ", "YELEK", "ZIMBA"
     ]
 }
