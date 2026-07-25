@@ -1,0 +1,18 @@
+{
+    "Hayvanlar": [
+        "KEDİ", "KİRPİ", "ASLAN", "KAPLAN", "TAVŞAN", 
+        "KÖPEK", "MAYMUN", "TİLKİ", "PANDA", "YILAN"
+    ],
+    "Sebzeler": [
+        "ELMA", "ARMUT", "KAYISI", "HAVUÇ", "PATATES", 
+        "LİMON", "KİRAZ", "BİBER", "SOĞAN", "PIRASA"
+    ],
+    "Şehirler": [
+        "BURSA", "İZMİR", "KONYA", "ANKARA", "SİVAS", 
+        "ADANA", "MUĞLA", "HATAY", "AYDIN", "RİZE"
+    ],
+    "Eşyalar": [
+        "KALEM", "SİLGİ", "DEFTER", "ÇANTA", "CETVEL", 
+        "MASA", "SIRA", "HARİTA", "KİTAP", "MAKAS"
+    ]
+}
